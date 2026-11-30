@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore the Polkadot Meetups Bounty in numbers: awarded proposals, reported attendance, global reach and recorded funding. May 2024–November 2025.">
+  <meta name="theme-color" content="#e6007a">
+  <meta name="robots" content="noindex,nofollow">
+  <meta property="og:title" content="Meetups Bounty statistics">
+  <meta property="og:description" content="Meetup counts, attendance, costs and averages from the Meetups Bounty.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <title>Meetups Bounty statistics</title>
+</head>
+<body>
+  <a class="skip-link" href="#overview">Skip to dashboard</a>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Polkadot Meetups dashboard">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><g fill="currentColor"><ellipse cx="20" cy="6" rx="5" ry="3.3"/><ellipse cx="20" cy="34" rx="5" ry="3.3"/><ellipse cx="8" cy="13" rx="5" ry="3.3" transform="rotate(-60 8 13)"/><ellipse cx="32" cy="27" rx="5" ry="3.3" transform="rotate(-60 32 27)"/><ellipse cx="32" cy="13" rx="5" ry="3.3" transform="rotate(60 32 13)"/><ellipse cx="8" cy="27" rx="5" ry="3.3" transform="rotate(60 8 27)"/></g></svg>
+      <span>Polkadot <span class="brand-divider">/</span> <span class="brand-sub">Meetups Bounty</span></span>
+    </a>
+    <nav aria-label="Main navigation"><a href="#geography">Countries</a><a href="#funding">Funding</a><a href="#records">Meetups</a></nav>
+    <button id="share" class="button share-button" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 8h10v12H9zM15 8V4H5v12h4"/></svg><span>Copy link</span></button>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy"><h1 id="page-title">Meetups Bounty statistics</h1><p>Meetup counts, attendance, costs and averages.</p><div class="hero-meta"><span class="archive-pill">2024–2025</span><span>May 2024 – November 2025</span></div></div>
+    </section>
+
+    <section id="overview" aria-label="Dashboard overview">
+      <div class="filterbar"><div class="filter-heading"><span class="filter-icon" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M3 5h14M6 10h8M8 15h4"/></svg></span><span>Explore the data</span></div><div class="filter-controls"><label class="select-wrap"><span class="sr-only">Reporting year</span><select id="year"><option value="">All periods</option><option value="2024">2024</option><option value="2025">2025</option></select></label><label class="select-wrap"><span class="sr-only">Region</span><select id="region"><option value="">All regions</option></select></label><label class="select-wrap"><span class="sr-only">Campaign</span><select id="campaign"><option value="">All campaigns</option><option value="Road to Sub0">Road to Sub0</option><option value="Other meetups">Other meetups</option></select></label><button id="reset" class="text-button" type="button">Reset</button></div></div>
+      <div id="filter-summary" class="selection-note" aria-live="polite">All awarded proposals · May 2024 – November 2025</div>
+      <div class="metrics" id="metrics" aria-live="polite">
+        <article class="metric"><span class="metric-title">Awarded proposals</span><strong id="stat-awarded">260</strong><span id="stat-awarded-note" class="metric-note">of 295 submitted records</span></article>
+        <article class="metric"><span class="metric-title">Reported attendances</span><strong id="stat-attendance">9,349</strong><span id="stat-attendance-note" class="metric-note">across 258 awarded proposals</span></article>
+        <article class="metric"><span class="metric-title">Countries reached</span><strong id="stat-countries">39</strong><span id="stat-countries-note" class="metric-note">across 5 regions</span></article>
+        <article class="metric"><span class="metric-title">Recorded funding <span class="unit">USD</span></span><strong id="stat-funding">$144.3k</strong><span class="metric-note">event costs + organizer rewards</span></article>
+      </div>
+      <div class="snapshot-note"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.2"/><path d="M10 9v5M10 6.1v.5"/></svg><span>This is a spreadsheet snapshot, not a live feed. Attendances may include repeat attendees.</span><a href="#methodology">Sources</a></div>
+    </section>
+
+    <section class="chart-grid" aria-label="Activity and regional breakdown">
+      <article class="panel trend-panel"><div class="panel-header"><div><div class="eyebrow small">ACTIVITY</div><h2 id="trend-title">Meetups over time</h2><p>Grouped by submission month</p></div><div class="segmented" aria-label="Activity chart measure"><button type="button" data-trend="count" aria-pressed="true">Proposals</button><button type="button" data-trend="attendance" aria-pressed="false">Attendance</button><button type="button" data-trend="funding" aria-pressed="false">Funding</button></div></div><div id="trend-chart" class="trend-chart" tabindex="0" aria-label="Monthly activity chart"></div><div class="chart-footer"><span><i class="legend-dot"></i><span id="trend-legend">Awarded proposals</span></span><span id="trend-insight"></span><button id="trend-data-toggle" type="button" class="text-button" aria-expanded="false" aria-controls="trend-data">View chart data</button></div><div id="trend-data" class="chart-data" hidden></div></article>
+      <article class="panel region-panel"><div class="panel-header"><div><div class="eyebrow small">REGIONS</div><h2>Meetups per continent</h2><p>Awarded entries, using the spreadsheet’s region groups</p></div></div><div id="region-donut" class="region-donut"></div><div id="region-legend" class="region-legend"></div></article>
+    </section>
+
+    <section class="detail-grid" id="geography" aria-label="Countries and funding">
+      <article class="panel country-panel"><div class="panel-header"><div><div class="eyebrow small">COUNTRIES</div><h2>Meetups per country</h2><p id="countries-subtitle">Top 10 countries by awarded proposals</p></div><label class="select-wrap compact"><span class="sr-only">Country ranking measure</span><select id="country-metric"><option value="count">By proposals</option><option value="attendance">By attendance</option><option value="funding">By funding</option></select></label></div><div class="country-column-head"><span>COUNTRY</span><span id="country-value-title">PROPOSALS</span></div><div id="country-chart" class="country-chart"></div><button id="all-countries" class="text-button country-expand" type="button" aria-expanded="false">View all countries</button><p class="panel-footnote">Regional collaborations are included in funding, but do not count as a country.</p></article>
+      <article class="panel funding-panel" id="funding"><div class="panel-header"><div><div class="eyebrow small">FUNDING</div><h2>Costs</h2><p>Recorded USD values for awarded proposals</p></div><span class="unit-tag">USD</span></div><div class="funding-total"><strong id="funding-total">$144,298.87</strong><span>Event costs and organizer rewards</span></div><div id="funding-bar" class="funding-bar" aria-hidden="true"></div><div class="funding-lines"><div><span><i class="legend-dot"></i>Event costs</span><strong id="funding-cost"></strong><span id="funding-cost-pct" class="funding-percent"></span></div><div><span><i class="legend-dot purple"></i>Organizer rewards</span><strong id="funding-rewards"></strong><span id="funding-rewards-pct" class="funding-percent"></span></div></div><div class="attendance-ratio"><div><span>Funding per attendee</span><p id="ratio-note"></p></div><strong id="funding-ratio"></strong></div><p class="panel-footnote">Amounts come from the spreadsheet. On-chain payouts have not been checked independently.</p></article>
+    </section>
+
+    <section id="averages" class="averages-section" aria-labelledby="averages-title">
+      <div class="section-heading"><div><h2 id="averages-title">Averages</h2><p id="average-scope">260 awarded entries · 19 reporting months. Some entries cover a series or a collaboration.</p></div></div>
+      <div class="average-cards" aria-live="polite">
+        <article class="average-card"><span>Average meetup cost</span><strong id="average-cost">$442.72</strong><p>Event costs, excluding organizer rewards</p></article>
+        <article class="average-card"><span>Average funding per meetup</span><strong id="average-funding">$555.00</strong><p>Event costs + organizer rewards</p></article>
+        <article class="average-card"><span>Average reward per meetup</span><strong id="average-reward">$112.28</strong><p>Organizer rewards only</p></article>
+        <article class="average-card"><span>Average attendance</span><strong id="average-attendance">36.2</strong><p id="average-attendance-note">258 entries with reported attendance</p></article>
+        <article class="average-card"><span>Cost per attendee</span><strong id="average-cost-per-attendance">$11.56</strong><p>Event costs ÷ reported attendances</p></article>
+        <article class="average-card"><span>Average meetups per month</span><strong id="average-per-month">13.7</strong><p id="average-month-note">Across all 19 months in the selected period</p></article>
+      </div>
+      <article class="panel average-table-panel"><div class="panel-header"><div><h2>Average costs</h2><p>Compare regions, countries, campaigns or months.</p></div><div class="average-table-controls"><label class="select-wrap"><span class="sr-only">Average costs grouping</span><select id="average-group"><option value="region">By region</option><option value="country">By country</option><option value="campaign">By campaign</option><option value="month">By month</option></select></label><label class="select-wrap"><span class="sr-only">Average costs sorting</span><select id="average-sort"><option value="count">Most meetups</option><option value="averageCost">Highest average cost</option><option value="averageFunding">Highest average funding</option><option value="averageAttendance">Highest average attendance</option><option value="month">Name / latest month</option></select></label></div></div>
+      <div class="table-scroll"><table class="average-table"><thead><tr><th scope="col" id="average-group-heading">Region</th><th scope="col">Meetups</th><th scope="col">Average cost</th><th scope="col">Average funding</th><th scope="col">Average attendance</th><th scope="col">Cost per attendee</th></tr></thead><tbody id="average-group-rows"></tbody></table></div><p class="empty-state" id="average-group-empty" hidden>No awarded entries match these filters.</p><div class="average-table-footer"><span id="average-group-count"></span><button id="average-show-all" class="text-button" type="button" aria-expanded="false" hidden>Show all</button></div><p id="average-group-note" class="panel-footnote">Cost excludes organizer rewards; funding includes them. Attendance averages use entries with positive reported attendance.</p></article>
+    </section>
+
+    <section class="outcomes" aria-label="Submission outcomes"><div><span class="eyebrow small">SUBMISSIONS</span><h2 id="outcomes-title">295 submitted records</h2></div><div id="outcome-items" class="outcome-items"></div><a class="text-link" href="#records">Explore submissions</a></section>
+
+    <section id="records" class="panel records-panel"><div class="panel-header"><div><div class="eyebrow small">MEETUPS</div><h2>Meetup list</h2><p>Search proposals and follow available on-chain records.</p></div><button id="download" class="button" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v10m-4-4 4 4 4-4M3 13v4h14v-4"/></svg>Download CSV</button></div><div class="table-controls"><label class="search-wrap"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4 4"/></svg><span class="sr-only">Search records by name, country or city</span><input id="search" type="search" placeholder="Search an event, country or city…"></label><div class="table-selects"><label class="select-wrap"><span class="sr-only">Submission status</span><select id="status"><option value="Child bounty awarded">Awarded proposals</option><option value="">All submissions</option><option value="Rejected">Rejected</option><option value="resubmitted">Resubmitted / to resubmit</option><option value="Cancelled">Cancelled</option></select></label><label class="select-wrap"><span class="sr-only">Sort records</span><select id="sort"><option value="newest">Newest first</option><option value="attendance">Highest attendance</option><option value="funding">Highest funding</option></select></label></div></div><div class="table-scroll"><table class="records-table"><thead><tr><th scope="col">EVENT / PROPOSAL</th><th scope="col">LOCATION</th><th scope="col">SUBMITTED</th><th scope="col" class="numeric">ATTENDANCE</th><th scope="col" class="numeric">RECORDED USD</th><th scope="col">STATUS</th><th scope="col"><span class="sr-only">Source record</span></th></tr></thead><tbody id="record-rows"></tbody></table></div><div id="empty-records" class="empty-state" hidden>No records match these filters. Try another search or reset the filters.</div><div class="pagination"><span id="table-count" aria-live="polite"></span><div><button id="previous" class="button" type="button">Previous</button><span id="page-count"></span><button id="next" class="button" type="button">Next</button></div></div></section>
+
+    <section id="methodology" class="methodology"><div><h2>Sources</h2><ul class="source-links">
+      <li><a href="source-data.csv" download>Spreadsheet data (CSV)</a><p>Statistics columns from Numbers &amp; Statistics (1).xlsx, “List of submitted proposals and”.</p></li>
+      <li><a href="data.json" download>Dashboard data (JSON)</a><p>The complete dataset used for the charts and averages.</p></li>
+      <li><a href="https://dotmeetups.notion.site/Meetups-bounty-cd57b5990ba443559413dec3b339ab4a" target="_blank" rel="noopener noreferrer">Notion submissions archive</a></li>
+      <li><a href="https://dotmeetups.notion.site/General-information-15607b74873a80b7b162cbacf22ddf26" target="_blank" rel="noopener noreferrer">Bounty information</a></li>
+      <li><a href="https://dotmeetups.notion.site/Organizer-rewards-15607b74873a80688db6ced72730e24e?pvs=21" target="_blank" rel="noopener noreferrer">Organizer rewards</a></li>
+      <li><a href="https://dotmeetups.notion.site/Meetups-Bounty-Reports-13407b74873a8084b19ff4cd71b084da?pvs=21" target="_blank" rel="noopener noreferrer">Bounty reports</a></li>
+      <li><a href="https://polkadot.subsquare.io/treasury/bounties/43" target="_blank" rel="noopener noreferrer">Meetups Bounty on Subsquare</a></li>
+      <li><a href="#records">Individual on-chain records</a><p>Available links are in the “Record” column of the meetup list.</p></li>
+      </ul></div><div class="definitions"><h3>Definitions</h3>
+      <details><summary>Data included</summary><p>295 submitted spreadsheet entries from May 2024 to November 2025. Headline figures, charts and averages use the 260 entries marked “Child bounty awarded”. One entry can represent a meetup, a series or a collaboration. “Meetups” in the averages means these awarded entries.</p></details>
+      <details><summary>Average costs</summary><p>Average meetup cost = event costs divided by awarded entries. Average funding = event costs plus organizer rewards, divided by awarded entries. Average reward = organizer rewards divided by awarded entries. The same formulas apply within each region, country, campaign or month. Zero-cost entries are included. Average meetups per month uses every month in the selected reporting period, including months with no awarded entries.</p></details>
+      <details><summary>Attendance</summary><p>Reported attendances can include people who attended more than one meetup. Average attendance uses only entries with positive reported attendance. Cost per attendee = event costs for those entries divided by their reported attendance. Funding per attendee uses the same entries, including organizer rewards. The two awarded entries without reported attendance are excluded from those attendance-based calculations.</p></details>
+      <details><summary>Funding</summary><p>All amounts are in USD as recorded in the spreadsheet. Event costs and organizer rewards are shown separately. Rejected, cancelled and resubmitted entries do not count toward funding or averages. The amounts have not been independently checked against on-chain payouts.</p></details>
+      <details><summary>Countries, continents and dates</summary><p>Country labels are normalized for obvious spelling variants. The “SEA” collaboration is regional and does not count as a country. Hong Kong stays under China, as in the source. “Meetups per continent” uses the spreadsheet’s five region groups, including Latin America. Monthly charts and averages use submission month, not event month.</p></details>
+      <details><summary>Reporting period</summary><p>The statistics use the uploaded spreadsheet, which ends in November 2025. The Notion archive includes later entries through December 2025; they are not added to these totals because the export does not contain their complete attendance and cost data. The programme information, reports and on-chain pages are linked for reference.</p></details>
+      </div></section>
+  </main>
+  <footer><a class="footer-brand" href="#">Polkadot <span>Meetups Bounty</span></a><span>May 2024 – November 2025</span><a href="#methodology">Sources</a></footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div><div id="chart-tooltip" class="tooltip" role="status" hidden></div>
+  <noscript><p class="noscript">Enable JavaScript to use filters and view charts. Headline figures: 260 awarded proposals, 9,349 reported attendances, 39 countries, $144,298.87 recorded funding.</p></noscript>
+  <script type="module" src="app.mjs"></script>
+</body>
+</html>
